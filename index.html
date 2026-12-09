@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Habits OS</title>
+<title>Habits OS</title><meta name="theme-color" content="#2b1f5c"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%237c5cff%27/%3E%3Cpath d=%27M8 17l5 5 11-12%27 stroke=%27white%27 stroke-width=%273.5%27 fill=%27none%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
 <style>
 :root{--bg:#f4f1fb;--card:#fff;--ink:#22203a;--mu:#746f94;--line:#e4e0f3;--g:#22c58b;--gl:#d3f5e8;--w0:#dff4fb;--w1:#ece6fb;--a:#7c5cff;--sb:linear-gradient(180deg,#2b1f5c,#1a2f5a);--sh:0 2px 12px rgba(60,40,120,.09);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14121f;--card:#1e1b30;--ink:#ece9fb;--mu:#a29dc4;--line:#322e4d;--gl:#1f4a3d;--w0:#17303a;--w1:#2a2350;--sb:linear-gradient(180deg,#171236,#0f1d38)}}
@@ -52,12 +52,72 @@ dialog label{display:block;margin:10px 0 4px}dialog input[type=text],dialog sele
 @media(max-width:720px){#app{flex-direction:column}
 nav{position:fixed;bottom:0;left:0;right:0;width:auto;height:auto;flex-direction:row;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:5;gap:0}
 nav button{flex:1;flex-direction:column;align-items:center;gap:0;font-size:10px;padding:6px 0}.logo{display:none}.br span{width:80px}}
+
+/* ---- v2 restyle ---- */
+:root{--r:18px;--sh:0 4px 24px rgba(70,50,140,.10);--pg:linear-gradient(135deg,#7c5cff,#5b8cff)}
+body{font-family:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;background:radial-gradient(900px 500px at 85% -10%,rgba(124,92,255,.14),transparent 60%),radial-gradient(700px 400px at -10% 10%,rgba(34,197,139,.12),transparent 60%),var(--bg);background-attachment:fixed}
+h1,h2,h3{font-family:inherit;font-weight:800;letter-spacing:-.02em}
+h1{font-size:28px}
+.card{border-radius:var(--r);box-shadow:var(--sh);border:1px solid var(--line)}
+.st .card{position:relative;overflow:hidden}
+.st .card:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--pg)}
+.st b{font-family:inherit;font-weight:800;font-size:30px;letter-spacing:-.02em}
+.bar{height:14px;border-radius:99px}.bar i{border-radius:99px;transition:width .5s}
+.bar em{font:700 10px/14px inherit;color:#0b3d2c;mix-blend-mode:normal}
+main button,dialog button{border-radius:12px;padding:9px 14px;font-weight:600;transition:transform .12s,box-shadow .15s,background .15s}
+main button:hover,dialog button:hover{box-shadow:0 3px 10px rgba(70,50,140,.15)}
+main button:active,dialog button:active{transform:scale(.96)}
+.pri{background:var(--pg)!important;box-shadow:0 6px 16px rgba(124,92,255,.35)}
+nav{backdrop-filter:blur(14px)}
+nav button{border-radius:12px;transition:background .2s}
+nav .on{background:var(--pg);box-shadow:0 4px 14px rgba(124,92,255,.45)}
+.row{padding:11px 4px;border-radius:10px;transition:background .15s}.row:hover{background:var(--w1)}
+.row input:checked+*{opacity:.6}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;width:24px;height:24px;border:2px solid var(--line);border-radius:8px;background:var(--card);display:inline-grid;place-content:center;transition:all .15s;flex:none}
+input[type=checkbox]:checked{background:var(--g);border-color:var(--g)}
+input[type=checkbox]:checked:after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+td input[type=checkbox]{width:22px;height:22px;border-radius:7px}
+td{padding:2px!important}
+table{border-collapse:separate;border-spacing:0}
+.h{min-width:150px}td.n{min-width:150px}
+@media(min-width:721px){.h{min-width:230px}td.n{min-width:230px}}
+.moods button{border-radius:14px;flex:1;min-width:58px}
+.moods .on{background:var(--gl);border-color:var(--g);box-shadow:0 0 0 3px rgba(34,197,139,.2)}
+.cal div{border-radius:12px}
+.cal .sel{outline:3px solid var(--a);outline-offset:-1px}
+.bd{padding:20px 14px}.bd i{font-size:44px;margin-bottom:6px}
+input[type=text]{border-radius:12px!important;padding:11px 12px!important;border:1px solid var(--line)!important;background:var(--card);width:100%}
+input[type=text]:focus{outline:none;border-color:var(--a)!important;box-shadow:0 0 0 3px rgba(124,92,255,.2)}
+dialog{border-radius:22px;border:0;box-shadow:0 20px 60px rgba(20,10,60,.4);padding:22px}
+dialog::backdrop{background:rgba(15,10,40,.55);backdrop-filter:blur(3px)}
+dialog[open]{animation:pop .18s ease-out}@keyframes pop{from{transform:scale(.94);opacity:0}}
+dialog label{font-weight:600;font-size:13px;color:var(--mu)}
+#hd label{padding:7px 10px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+#hd label:has(input:checked){background:var(--gl);border-color:var(--g)}
+#hd input{width:18px;height:18px;border-radius:6px}
+/* custom select */
+.cs{position:relative;margin:4px 0 12px}
+.cs>select{display:none}
+.cs-b{width:100%;display:flex!important;align-items:center;justify-content:space-between;gap:8px;text-align:left;padding:11px 14px!important;border-radius:12px!important;background:var(--card)!important}
+.cs-b:after{content:"";width:8px;height:8px;border:solid var(--mu);border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.cs.open .cs-b{border-color:var(--a)!important;box-shadow:0 0 0 3px rgba(124,92,255,.2)}
+.cs.open .cs-b:after{transform:rotate(-135deg) translateY(-2px)}
+.cs-l{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:50;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgba(40,20,100,.25);padding:6px;display:none;max-height:260px;overflow:auto}
+.cs.open .cs-l{display:block;animation:pop .14s ease-out}
+.cs-o{display:flex!important;justify-content:space-between;width:100%;border:0!important;background:none!important;box-shadow:none!important;text-align:left;padding:11px 12px!important;border-radius:10px!important}
+.cs-o:hover,.cs-o:focus-visible{background:var(--w1)!important}
+.cs-o.sel{background:var(--gl)!important;color:var(--ink)}
+.cs-o.sel:after{content:"✓";color:var(--g);font-weight:800}
+#cfm p{margin:0 0 4px;line-height:1.5}
+.dang{background:#ef4444!important;color:#fff!important;border-color:transparent!important}
+.nm small{display:block;margin-top:2px}
 </style></head><body>
 <div id="app"><nav id="nav"></nav><main id="main"></main></div>
 <dialog id="dlg"><h3 id="dt">Habit</h3><label>Name<input type="text" id="hn" maxlength="40"></label>
 <label>Frequency<select id="hf"><option value="daily">Every day</option><option value="weekdays">Weekdays</option><option value="3">3 times/week</option><option value="5">5 times/week</option><option value="custom">Custom days</option></select></label>
 <div id="hd"></div><div class="acts"><button id="hc">Cancel</button><button id="hs" class="pri">Save habit</button></div></dialog>
-<input id="file" type="file" accept=".json" hidden>
+<dialog id="cfm"><h3 id="cft"></h3><p id="cfp" class="mu"></p><div class="acts"><button id="cfn">Cancel</button><button id="cfy" class="pri">OK</button></div></dialog>
+<input id="file" aria-label="Import file" type="file" accept=".json" hidden>
 <script>
 const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,"0");
 const ds=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
@@ -146,23 +206,35 @@ return`<h1>Statistics</h1><div class="st">${sc("Overall completion",Math.round(a
 <div class="g2"><div class="card"><h3>Weekly completion</h3>${wb}</div><div class="card"><h3>Monthly completion</h3>${mb}<p class="mu">This month vs last month: <b>${dl>=0?"+":""}${dl.toFixed(1)} points</b> (${Math.round(mo.p)}% vs ${Math.round(pm.p)}%, month to date)</p></div></div>
 <div class="g2"><div class="card"><h3>Per habit</h3>${per.map(x=>brow(esc(x.n),x.p)+`<small>🔥 ${x.s.cur} now · best ${x.s.best}</small>`).join("")}</div><div class="card"><h3>Mood and habits</h3><p>${mi}</p></div></div>`}
 function vAch(){return`<h1>Achievements</h1><div class="g2">${badges().map(b=>`<div class="card bd ${b[3]?"":"lock"}"><i>${b[3]?b[0]:"🔒"}</i><b>${b[1]}</b><br><small>${b[2]}</small></div>`).join("")}</div>`}
-function vSet(){return`<h1>Settings</h1><div class="card" style="max-width:420px"><label>Your name<br><input type="text" id="nm2" value="${esc(S.name)}" style="width:100%;padding:8px;margin:4px 0 12px;border:1px solid var(--line);border-radius:8px;background:var(--card)"></label>
-<label>Theme<br><select id="th" style="padding:8px;margin:4px 0 12px"><option value="">Auto</option><option value="light" ${S.theme==="light"?"selected":""}>Light</option><option value="dark" ${S.theme==="dark"?"selected":""}>Dark</option></select></label>
+function vSet(){return`<h1>Settings</h1><div class="card" style="max-width:420px"><label>Your name<br><input type="text" id="nm2" value="${esc(S.name)}" style="margin:4px 0 14px"></label>
+<label>Theme<br><select id="th"><option value="">Auto</option><option value="light" ${S.theme==="light"?"selected":""}>Light</option><option value="dark" ${S.theme==="dark"?"selected":""}>Dark</option></select></label>
 <p><button data-exp>Export data</button> <button data-imp>Import data</button> <button data-reset>Reset all</button></p><p class="mu">Data stays in this browser. Export a backup to move it to another device.</p></div>`}
 const NAV=[["dash","Dashboard","🏠"],["habits","Habits","✅"],["cal","Calendar","📅"],["stats","Statistics","📊"],["ach","Achievements","🏆"],["set","Settings","⚙️"]];
+
+function askC(t,p,ok,danger){return new Promise(r=>{const d=$("#cfm");$("#cft").textContent=t;$("#cfp").textContent=p||"";const y=$("#cfy");y.textContent=ok||"OK";y.className=danger?"dang":"pri";$("#cfn").style.display=ok===null?"none":"";
+const f=v=>{d.close();r(v)};y.onclick=()=>f(true);$("#cfn").onclick=()=>f(false);d.oncancel=()=>r(false);d.showModal()})}
+const note=(t)=>askC(t,"","OK").then(()=>0);
+function enh(sel){if(sel._cs)return sel._cs.sync();const w=document.createElement("div");w.className="cs";sel.parentNode.insertBefore(w,sel);w.appendChild(sel);
+const b=document.createElement("button");b.type="button";b.className="cs-b";const l=document.createElement("div");l.className="cs-l";l.setAttribute("role","listbox");w.append(b,l);
+const sync=()=>{b.textContent=sel.selectedOptions[0]?.textContent||"";l.innerHTML="";[...sel.options].forEach(o=>{const x=document.createElement("button");x.type="button";x.className="cs-o"+(o.value===sel.value?" sel":"");x.textContent=o.textContent;x.onclick=ev=>{ev.stopPropagation();sel.value=o.value;w.classList.remove("open");sync();sel.dispatchEvent(new Event("change",{bubbles:true}))};l.appendChild(x)})};
+b.onclick=ev=>{ev.stopPropagation();const o=w.classList.contains("open");document.querySelectorAll(".cs.open").forEach(c=>c.classList.remove("open"));if(!o)w.classList.add("open")};
+sel._cs={sync};sync()}
+const enhAll=()=>document.querySelectorAll("select").forEach(enh);
+document.addEventListener("click",()=>document.querySelectorAll(".cs.open").forEach(c=>c.classList.remove("open")));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".cs.open").forEach(c=>c.classList.remove("open"))});
 function render(){const o=$(".sc"),l=o?o.scrollLeft:0;
 if(S.theme)document.documentElement.dataset.theme=S.theme;else delete document.documentElement.dataset.theme;
 $("#nav").innerHTML='<div class="logo">Habits OS</div>'+NAV.map(n=>`<button data-nav="${n[0]}" class="${V===n[0]?"on":""}"><span>${n[2]}</span>${n[1]}</button>`).join("");
 $("#main").innerHTML={dash:vDash,habits:vHabits,cal:vCal,stats:vStats,ach:vAch,set:vSet}[V]();
-const n=$(".sc");if(n)n.scrollLeft=l}
+const n=$(".sc");if(n)n.scrollLeft=l;enhAll()}
 function openH(id){editId=id;const x=S.habits.find(h=>h.id===id)||{name:"",f:"daily",days:[]};
 $("#dt").textContent=id?"Edit habit":"New habit";$("#hn").value=x.name;$("#hf").value=x.f;
 $("#hd").innerHTML=[["Mon",1],["Tue",2],["Wed",3],["Thu",4],["Fri",5],["Sat",6],["Sun",0]].map(d=>`<label><input type="checkbox" value="${d[1]}" ${x.days.includes(d[1])?"checked":""}>${d[0]}</label>`).join("");
-$("#hd").hidden=x.f!=="custom";$("#dlg").showModal()}
+$("#hd").hidden=x.f!=="custom";enhAll();$("#hf")._cs.sync();$("#dlg").showModal()}
 $("#hf").onchange=()=>{$("#hd").hidden=$("#hf").value!=="custom"};
 $("#hc").onclick=()=>$("#dlg").close();
 $("#hs").onclick=()=>{const n=$("#hn").value.trim(),f=$("#hf").value,days=[...document.querySelectorAll("#hd input:checked")].map(c=>+c.value);
-if(!n)return alert("Enter a habit name.");if(f==="custom"&&!days.length)return alert("Pick at least one day.");
+if(!n)return note("Enter a habit name.");if(f==="custom"&&!days.length)return note("Pick at least one day.");
 if(editId){const x=S.habits.find(h=>h.id===editId);Object.assign(x,{name:n,f,days})}else S.habits.push({id:"h"+Date.now(),name:n,f,days,start:ds(today())});
 save();$("#dlg").close();render()};
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const D=b.dataset;
@@ -170,15 +242,15 @@ if(D.nav){V=D.nav;render()}
 else if(D.mm){cm=new Date(cm.getFullYear(),cm.getMonth()+ +D.mm,1);render()}
 else if(D.m){const[n,k]=D.m.split("|");if(S.mood[k]==n)delete S.mood[k];else S.mood[k]=+n;save();render()}
 else if(D.edit)openH(D.edit);else if(D.add!==undefined)openH(null);
-else if(D.del){const x=S.habits.find(h=>h.id===D.del);if(confirm(`Delete "${x.name}" and its history?`)){S.habits=S.habits.filter(h=>h!==x);for(const k in S.log)S.log[k]=S.log[k].filter(i=>i!==x.id);save();render()}}
+else if(D.del){const x=S.habits.find(h=>h.id===D.del);askC("Delete habit?",`"${x.name}" and its history will be removed.`,"Delete",1).then(ok=>{if(ok){S.habits=S.habits.filter(h=>h!==x);for(const k in S.log)S.log[k]=S.log[k].filter(i=>i!==x.id);save();render()}})}
 else if(D.exp!==undefined){const a=document.createElement("a");a.href="data:application/json,"+encodeURIComponent(JSON.stringify(S));a.download="habits-os.json";a.click()}
 else if(D.imp!==undefined)$("#file").click();
-else if(D.reset!==undefined&&confirm("Delete all habits and history?")){S={name:S.name,habits:[],log:{},mood:{},theme:S.theme};defaults();save();render()}});
+else if(D.reset!==undefined)askC("Reset everything?","All habits and history will be deleted and the default habits restored.","Reset all",1).then(ok=>{if(ok){S={name:S.name,habits:[],log:{},mood:{},theme:S.theme};defaults();save();render()}})});
 $("#main").addEventListener("click",e=>{const c=e.target.closest("[data-day]");if(c){sel=c.dataset.day;render()}});
 document.addEventListener("change",e=>{const t=e.target;
 if(t.dataset.t){const[id,k]=t.dataset.t.split("|");let a=S.log[k]||[];a=t.checked?(a.includes(id)?a:a.concat(id)):a.filter(i=>i!==id);S.log[k]=a;save();render()}
 else if(t.id==="th"){S.theme=t.value;save();render()}
 else if(t.id==="nm2"){S.name=t.value.trim()||"Omar";save()}});
-$("#file").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(o.log&&o.habits)Object.assign(S,o);else if(o.habits&&o.data)migrate(o);else return alert("Not a Habits OS file.");save();render()}catch(x){alert("Could not read that file.")}};r.readAsText(f)};
+$("#file").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(o.log&&o.habits)Object.assign(S,o);else if(o.habits&&o.data)migrate(o);else return note("Not a Habits OS file.");save();render()}catch(x){note("Could not read that file.")}};r.readAsText(f)};
 render();
 </script></body></html>
